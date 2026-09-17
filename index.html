@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InAmigos Foundation — Building an Inclusive, Compassionate India</title>
+<style>
+  :root{
+    --clay: #b5591f;
+    --moss: #3f5c3e;
+    --moss-dark: #2b402a;
+    --sand: #f6f0e4;
+    --paper: #fffdf8;
+    --ink: #2a2620;
+    --ink-soft: #5c5548;
+    --line: #e2d8c3;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: 'Georgia', 'Iowan Old Style', serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+  }
+  h1,h2,h3,.brand{
+    font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit;}
+
+  /* ---------- Header ---------- */
+  header{
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 22px 6%;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    position: sticky; top:0; z-index: 10;
+  }
+  .brand{font-size:1.35rem; font-weight:700; color:var(--moss-dark); letter-spacing:0.3px;}
+  .brand span{color:var(--clay);}
+  nav a{
+    margin-left: 28px; text-decoration:none; font-family:'Trebuchet MS',sans-serif;
+    font-size:0.95rem; color:var(--ink-soft); border-bottom: 2px solid transparent;
+    padding-bottom: 4px; transition: border-color .2s, color .2s;
+  }
+  nav a:hover{color:var(--moss-dark); border-color:var(--clay);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding: 90px 6% 70px;
+    background: linear-gradient(180deg, var(--sand) 0%, var(--paper) 100%);
+    display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items:center;
+  }
+  .hero-text .eyebrow{
+    font-family:'Trebuchet MS',sans-serif; color:var(--clay); font-size:0.85rem;
+    letter-spacing:1px; margin-bottom:14px;
+  }
+  .hero h1{
+    font-size: 2.7rem; line-height:1.15; color: var(--moss-dark); margin-bottom: 20px;
+    max-width: 14ch;
+  }
+  .hero p{font-size:1.08rem; color:var(--ink-soft); max-width:48ch; margin-bottom: 30px;}
+  .hero-buttons a{
+    display:inline-block; text-decoration:none; padding: 13px 26px; font-family:'Trebuchet MS',sans-serif;
+    font-size:0.95rem; margin-right:14px; margin-bottom:10px; border-radius:2px;
+  }
+  .btn-primary{background:var(--clay); color:#fff;}
+  .btn-primary:hover{background:#943f11;}
+  .btn-secondary{border:1.5px solid var(--moss-dark); color:var(--moss-dark);}
+  .btn-secondary:hover{background:var(--moss-dark); color:#fff;}
+  .hero-img{border-radius:4px; overflow:hidden; box-shadow: 0 18px 40px rgba(43,64,42,0.18);}
+  .hero-img img{height:420px; object-fit:cover; width:100%;}
+
+  /* ---------- Stats ---------- */
+  .stats{
+    display:flex; justify-content:space-around; flex-wrap:wrap;
+    background: var(--moss-dark); color: var(--sand);
+    padding: 40px 6%;
+  }
+  .stat{text-align:center; padding: 10px 18px;}
+  .stat .num{font-family:'Trebuchet MS',sans-serif; font-size:2.1rem; font-weight:700; color:#f2c078;}
+  .stat .label{font-size:0.9rem; color:#d8ded4; margin-top:4px;}
+
+  /* ---------- Section shell ---------- */
+  section{padding: 70px 6%; max-width:1180px; margin:0 auto;}
+  .section-head{max-width: 620px; margin-bottom: 44px;}
+  .section-head .kicker{color:var(--clay); font-family:'Trebuchet MS',sans-serif; font-size:0.85rem; letter-spacing:1px; margin-bottom:10px;}
+  .section-head h2{font-size:2rem; color:var(--moss-dark); margin-bottom:14px;}
+  .section-head p{color:var(--ink-soft);}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid; grid-template-columns: 1fr 1fr; gap:50px; align-items:start;}
+  .about-grid img{border-radius:4px;}
+  .about-text p{margin-bottom:16px; color:var(--ink-soft);}
+  .badges{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;}
+  .badge{
+    font-family:'Trebuchet MS',sans-serif; font-size:0.8rem; color:var(--moss-dark);
+    border:1px solid var(--line); padding:6px 14px; border-radius:20px; background:var(--sand);
+  }
+
+  /* ---------- Projects ---------- */
+  .projects-grid{display:grid; grid-template-columns: repeat(3, 1fr); gap: 26px;}
+  .project-card{
+    background: var(--sand); border-left: 4px solid var(--clay); padding: 28px 24px;
+    border-radius: 2px; transition: transform .2s ease;
+  }
+  .project-card:hover{transform: translateY(-4px);}
+  .project-card h3{font-size:1.15rem; color:var(--moss-dark); margin-bottom:10px;}
+  .project-card p{color:var(--ink-soft); font-size:0.95rem;}
+  .project-card .tag{
+    display:inline-block; font-family:'Trebuchet MS',sans-serif; font-size:0.72rem;
+    color:var(--clay); margin-bottom:8px; letter-spacing:0.5px;
+  }
+
+  /* ---------- Impact / Gallery ---------- */
+  .impact{background:var(--moss-dark); color:var(--sand);}
+  .impact .section-head h2{color:#fff;}
+  .impact .section-head p{color:#cdd6c8;}
+  .gallery{display:grid; grid-template-columns: repeat(4, 1fr); gap:14px;}
+  .gallery img{height:180px; object-fit:cover; border-radius:3px;}
+
+  /* ---------- Purpose statement ---------- */
+  .purpose{
+    background: var(--sand); text-align:center; padding: 70px 8%;
+  }
+  .purpose blockquote{
+    font-size: 1.5rem; color:var(--moss-dark); max-width: 780px; margin: 0 auto;
+    font-style: italic; line-height:1.5;
+  }
+  .purpose cite{
+    display:block; margin-top:18px; font-family:'Trebuchet MS',sans-serif; font-style:normal;
+    color:var(--clay); font-size:0.9rem;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background: var(--clay); color:#fff; text-align:center; padding: 70px 6%;
+  }
+  .cta h2{font-size:2rem; margin-bottom:14px;}
+  .cta p{max-width:52ch; margin: 0 auto 34px; color: #fbe6d7;}
+  .cta-buttons a{
+    display:inline-block; text-decoration:none; padding:14px 30px; font-family:'Trebuchet MS',sans-serif;
+    margin: 0 8px 10px; border-radius:2px; font-size:0.95rem;
+  }
+  .cta-buttons .btn-white{background:#fff; color:var(--clay);}
+  .cta-buttons .btn-white:hover{background:#f2e2d5;}
+  .cta-buttons .btn-outline{border:1.5px solid #fff; color:#fff;}
+  .cta-buttons .btn-outline:hover{background:rgba(255,255,255,0.15);}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background: var(--ink); color:#cfc8b8; padding: 40px 6% 24px; font-family:'Trebuchet MS',sans-serif;
+    font-size:0.88rem;
+  }
+  .footer-grid{display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px; margin-bottom:24px;}
+  .footer-grid h4{color:#fff; margin-bottom:10px; font-size:0.95rem;}
+  .footer-grid a{display:block; color:#cfc8b8; text-decoration:none; margin-bottom:6px;}
+  .footer-grid a:hover{color:#f2c078;}
+  .footer-bottom{border-top:1px solid #423d32; padding-top:18px; text-align:center; color:#8f886f;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px){
+    .hero{grid-template-columns: 1fr; padding-top:50px;}
+    .hero-img img{height:280px;}
+    .about-grid{grid-template-columns: 1fr;}
+    .projects-grid{grid-template-columns: 1fr 1fr;}
+    .gallery{grid-template-columns: repeat(2, 1fr);}
+    nav{display:none;}
+  }
+  @media (max-width: 560px){
+    .hero h1{font-size:2rem;}
+    .projects-grid{grid-template-columns: 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">InAmigos <span>Foundation</span></div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#impact">Impact</a>
+    <a href="#get-involved">Get Involved</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <div class="eyebrow">SECTION 8 REGISTERED NON-PROFIT · CHHATTISGARH, INDIA</div>
+    <h1>Small acts of care, multiplied across a country.</h1>
+    <p>InAmigos Foundation works at the intersection of food security, education, women's empowerment, animal welfare and the environment — turning volunteer energy into everyday change for communities across India.</p>
+    <div class="hero-buttons">
+      <a href="https://rzp.io/l/kWQ87HP" class="btn-primary">Donate Now</a>
+      <a href="https://forms.gle/AB4c1hLaDDmtrKGU7" class="btn-secondary">Become a Volunteer</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051485.jpg" alt="InAmigos Foundation community outreach">
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><div class="num">200+</div><div class="label">Volunteers</div></div>
+  <div class="stat"><div class="num">28</div><div class="label">States Reached</div></div>
+  <div class="stat"><div class="num">6</div><div class="label">Active Causes</div></div>
+  <div class="stat"><div class="num">50,000+</div><div class="label">Beneficiaries</div></div>
+</div>
+
+<section id="about">
+  <div class="section-head">
+    <div class="kicker">WHO WE ARE</div>
+    <h2>Get to know InAmigos Foundation</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>InAmigos Foundation was founded on <strong>September 23, 2020</strong>, by <strong>Mr. Govind Shukla</strong> (Founder &amp; CEO). Based in Bilaspur, Chhattisgarh, it is a Section 8 registered non-profit licensed by the Central Government.</p>
+      <p>The foundation holds 80G &amp; 12A certifications for donor transparency and tax benefits, is CSR-1 registered to partner with corporates on Corporate Social Responsibility initiatives, and is NITI Aayog registered, aligning its work with national development goals. It also holds IAF ISO 9001:2015 certification for its quality standards.</p>
+      <p>With a growing network of professionals, volunteers and corporate partners, InAmigos channels every contribution toward food distribution, education, women's empowerment, animal welfare, environmental sustainability and social inclusion programs across the country.</p>
+      <div class="badges">
+        <span class="badge">80G &amp; 12A Certified</span>
+        <span class="badge">CSR-1 Registered</span>
+        <span class="badge">NITI Aayog Registered</span>
+        <span class="badge">ISO 9001:2015</span>
+      </div>
+    </div>
+    <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051466.jpg" alt="InAmigos Foundation volunteers at work">
+  </div>
+</section>
+
+<section id="projects" style="background:var(--sand);">
+  <div class="section-head">
+    <div class="kicker">WHERE THE WORK HAPPENS</div>
+    <h2>Our key initiatives</h2>
+    <p>Six ongoing projects, each addressing a different layer of community need — designed to work together rather than in isolation.</p>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <span class="tag">FOOD &amp; RELIEF</span>
+      <h3>Project Sewa</h3>
+      <p>Serving humanity with compassion — providing food and clothing to underprivileged families who need it most.</p>
+    </div>
+    <div class="project-card">
+      <span class="tag">EDUCATION</span>
+      <h3>Project Bachpanshala</h3>
+      <p>Nurturing young minds and building bright futures by ensuring quality education for underprivileged children.</p>
+    </div>
+    <div class="project-card">
+      <span class="tag">ANIMAL WELFARE</span>
+      <h3>Project Jeev</h3>
+      <p>Empowering lives and spreading compassion through the rescue, protection and feeding of animals in need.</p>
+    </div>
+    <div class="project-card">
+      <span class="tag">WOMEN'S EMPOWERMENT</span>
+      <h3>Project Udaan</h3>
+      <p>Soaring towards a brighter future — skill development and financial independence programs for women.</p>
+    </div>
+    <div class="project-card">
+      <span class="tag">ENVIRONMENT</span>
+      <h3>Project Prakriti</h3>
+      <p>Planting for a better tomorrow through tree plantation, clean-up drives and environmental conservation.</p>
+    </div>
+    <div class="project-card">
+      <span class="tag">SKILL DEVELOPMENT</span>
+      <h3>Project Vikas</h3>
+      <p>Enhancing employability across communities through structured, practical skill-development programs.</p>
+    </div>
+  </div>
+</section>
+
+<section id="impact" class="impact">
+  <div class="section-head">
+    <div class="kicker">SOCIAL IMPACT</div>
+    <h2>Moments from the field</h2>
+    <p>Every project is built around a simple idea: collective, consistent action changes lives faster than isolated gestures.</p>
+  </div>
+  <div class="gallery">
+    <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051485.jpg" alt="Community program">
+    <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051466.jpg" alt="Volunteer activity">
+    <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051449.jpg" alt="Foundation event">
+    <img src="https://inamigosfoundation.org.in/public/storage/gallery/1743051438.jpg" alt="Outreach initiative">
+  </div>
+</section>
+
+<section class="purpose">
+  <blockquote>
+    "Together, we can create a more inclusive, compassionate and empowered society — one meal, one classroom, one rescued animal, and one planted tree at a time."
+    — InAmigos Foundation
+  </blockquote>
+</section>
+
+<section id="get-involved" class="cta">
+  <h2>Join us and be the change</h2>
+  <p>Whether it's your time, your skills, or your support — there's a place for you in this work. Every contribution moves a project forward.</p>
+  <div class="cta-buttons">
+    <a href="https://forms.gle/AB4c1hLaDDmtrKGU7" class="btn-white">Become a Volunteer</a>
+    <a href="https://rzp.io/l/kWQ87HP" class="btn-outline">Donate Us</a>
+    <a href="https://inamigosfoundation.org.in/became-volunteer" class="btn-outline">Join Us</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>InAmigos Foundation</h4>
+      <a href="#about">About Us</a>
+      <a href="#projects">Our Causes</a>
+      <a href="https://inamigosfoundation.org.in/volunteers">Volunteers</a>
+      <a href="https://inamigosfoundation.org.in/gallery">Gallery</a>
+    </div>
+    <div>
+      <h4>Get in touch</h4>
+      <a href="mailto:inamigosfoundation@gmail.com">inamigosfoundation@gmail.com</a>
+      <a href="tel:+916267309902">+91 626 730 9902</a>
+      <a href="#">Ward No. 5, Gram Post, Sipat Ujwal Nagar, Bilaspur, Chhattisgarh — 495555</a>
+    </div>
+    <div>
+      <h4>Follow us</h4>
+      <a href="https://www.facebook.com/inamigos.inamigos" target="_blank">Facebook</a>
+      <a href="https://www.instagram.com/inamigos/" target="_blank">Instagram</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© InAmigos Foundation. All Rights Reserved.</div>
+</footer>
+
+</body>
+</html>
